@@ -17,7 +17,6 @@ export PYTHONBUFFERED=16
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 source "/inspire/hdd/project/ai4education/public/edurl_slime_26/slime/scripts/models/qwen3-0.6B.sh"
-MODEL_ARGS+=(--rotary-base 10000000)
 
 function test_data_install() {
     cd /inspire/hdd/project/ai4education/public/edurl_slime_26/slime
