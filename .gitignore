@@ -25,6 +25,7 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+logs/
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
@@ -192,3 +193,56 @@ glm/
 _examples_synced/
 .env
 .DS_Store
+
+# ================================
+# Machine Learning Training Files
+# ================================
+
+# Checkpoint directories
+**/ckpt/
+**/checkpoint*/
+**/iter_*/
+**/epoch_*/
+
+# Model files and weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.h5
+*.distcp
+*.metadata
+modelopt_run_config.yaml
+latest_checkpointed_iteration.txt
+
+# Training data files
+train.jsonl
+data.jsonl
+**/test_*.pt
+**/test_*.pkl
+
+# Logs
+**/*.log
+
+# Experiment tracking
+experiments/
+runs/
+*.tfevents.*
+events.out.tfevents.*
+
+# Hardware-specific caches
+.nv/
+.vulkan/
+.nvidia/
+
+# Project-specific temporary directories
+.claude/
+.sii/
+
+# Jupyter notebook checkpoints (补充 Jupyter 相关)
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# Temporary files
+*.tmp
+*.temp

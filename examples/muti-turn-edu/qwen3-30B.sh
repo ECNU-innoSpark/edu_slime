@@ -23,19 +23,19 @@ CKPT_ARGS=(
    --hf-checkpoint /inspire/hdd/project/ai4education/public/Models/Qwen/Qwen3-30B-A3B-Instruct-2507
    --ref-load /inspire/hdd/project/ai4education/public/edurl_slime_26/slime/models/Qwen3-30B-A3B-Instruct-2507-Instruct_torch_dist
    # --load /root/Qwen2.5-3B_slime/
-   --save /inspire/hdd/project/ai4education/public/edurl_slime_26/slime/examples/muti-turn-edu/ckpt
+   --save /inspire/hdd/project/ai4education/public/edurl_slime_26/slime/examples/muti-turn-edu/ckpt2
    --save-interval 20
 )
 
 ROLLOUT_ARGS=(
-   --prompt-data /inspire/hdd/project/ai4education/public/edurl_slime_26/slime/examples/muti-turn-edu/data.jsonl
-   --input-key prompt
-   --label-key answer
-   --metadata-key metadata
+   --prompt-data /inspire/hdd/project/ai4education/public/edurl_slime_26/slime/examples/muti-turn-edu/train.jsonl
+   --input-key question
+   # --label-key answer  # 生成任务不需要label
+   --metadata-key id
 
    --apply-chat-template
    --rollout-shuffle
-   --num-rollout 3000
+   --num-rollout 1000
    --rollout-batch-size 32
    --n-samples-per-prompt 4
    --rollout-max-response-len 2048
@@ -83,6 +83,9 @@ GRPO_ARGS=(
    # --use-tis
 )
 
+# Reward model configuration: Using custom reward function via --custom-rm-path
+# The custom reward function (reward_func) in generate_with_edu.py will be used
+
 OPTIMIZER_ARGS=(
    --optimizer adam
    --lr 1e-6
@@ -129,9 +132,15 @@ CUSTOM_ARGS=(
    # --custom-tis-function-path examples.train_infer_mismatch_helper.mis.compute_mis_weights_with_cp
 )
 
+# Note: No RM_ARGS needed when using --custom-rm-path
+
 # launch the master node of ray in container
 export MASTER_ADDR=${MASTER_ADDR:-"127.0.0.1"}
 ray start --head --node-ip-address ${MASTER_ADDR} --num-gpus 8 --disable-usage-stats
+
+# Wait for Ray to fully initialize
+echo "Waiting for Ray cluster to be ready..."
+sleep 10
 
 RUNTIME_ENV_JSON="{
   \"env_vars\": {
