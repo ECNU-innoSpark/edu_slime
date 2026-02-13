@@ -26,6 +26,8 @@ PYTHONPATH=/root/Megatron-LM:$PYTHONPATH torchrun --nproc-per-node 1 \
    ${MODEL_ARGS[@]} \
    --hf-checkpoint /inspire/hdd/project/ai4education/public/Models/Qwen/Qwen3-0.6B \
    --save /inspire/hdd/project/ai4education/public/Models/Qwen/Qwen3-06B_torch_dist/
+
+   cd /inspire/hdd/project/ai4education/public/edurl_slime_26/slime;bash /inspire/hdd/project/ai4education/public/edurl_slime_26/slime/examples/muti-turn-edu/qwen3-0-6B.sh
 }
 CKPT_ARGS=(
    --hf-checkpoint /inspire/hdd/project/ai4education/public/Models/Qwen/Qwen3-0.6B
